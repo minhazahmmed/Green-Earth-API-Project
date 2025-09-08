@@ -27,47 +27,71 @@
   <body class="bg-[#F0FDF4]">
     <!-- header section start -->
     <header>
-      <nav class="bg-[#15803D]">
-        <div
-          class="flex justify-between items-center py-5 max-w-[1180px] mx-auto text-white"
-        >
-          <h1 class="text-xl font-bold">Green Earth</h1>
-          <ul class="flex gap-6">
-            <li><a href="#">About</a></li>
-            <li><a href="#">Gallery</a></li>
-            <li><a href="#">Plant a Tree</a></li>
-          </ul>
-          <button
-            class="bg-yellow-300 text-green-700 text-lg py-2 px-5 rounded-3xl cursor-pointer"
-          >
-            Plant a Tree
-          </button>
-        </div>
-      </nav>
 
-      <section class="bg-[#CFF0DC] mb-[50px]">
-        <div
-          class="max-w-[1180px] mx-auto flex justify-between items-center text-center"
-        >
+    <nav class="bg-[#15803D]">
+    <div class="flex justify-between items-center py-5 max-w-[1180px] mx-auto text-white px-4">
+
+   
+    <div class="flex items-center gap-2">
+     
+      <div class="dropdown md:hidden">
+        <div tabindex="0" role="button" class="btn btn-ghost text-white">
+         
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </div>
+        <ul tabindex="0"
+          class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 text-black">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Plant a Tree</a></li>
+        </ul>
+      </div>
+
+    
+      <h1 class="text-lg md:text-xl font-bold ">Green Earth</h1>
+    </div>
+
+    
+    <ul class="hidden md:flex gap-6">
+      <li><a href="#">About</a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="#">Plant a Tree</a></li>
+    </ul>
+
+   
+    <button
+      class="bg-yellow-300 text-green-700 text-[16px] font-semibold md:text-lg py-1 md:py-2 px-4 md:px-5 rounded-3xl cursor-pointer">
+      Plant a Tree
+    </button>
+  </div>
+</nav>
+
+      <section class="bg-[#CFF0DC] mb-[50px] p-4 md:p-0">
+        <div class="max-w-[1180px] mx-auto flex justify-between items-center text-center">
+
           <div>
-            <img src="assets/hero-leaf1.png" alt="" />
+            <img class="hidden md:block" src="assets/hero-leaf1.png" alt="" />
           </div>
 
           <div class="space-y-4">
-            <h1 class="text-3xl font-bold">Plant a Tree, Grow a Future</h1>
-            <p class="text-gray-500">
+            <h1 class="text-2xl md:text-3xl font-bold mt-3 md:mt-0">Plant a Tree, Grow a Future</h1>
+            <p class="text-gray-500 text-[16px]">
               Join our mission to plant 1 million trees and make the Earth
               greener for future generations.
             </p>
             <button
-              class="bg-yellow-300 text-green-700 text-lg py-2 px-5 rounded-3xl cursor-pointer"
+              class="bg-yellow-300 text-green-700 text-[16px] md:text-lg font-semibold py-2 px-5 rounded-3xl cursor-pointer mt-2 md:mt-0 mb-3 md:mb-0"
             >
               Get Involved
             </button>
           </div>
 
           <div>
-            <img src="assets/hero-leaf2.png" alt="" />
+            <img class="hidden md:block" src="assets/hero-leaf2.png" alt="" />
           </div>
         </div>
       </section>
@@ -108,14 +132,14 @@
     <!-- About the Campaign part start -->
 
     <section class="max-w-[900px] mx-auto mb-[50px]">
-      <h1 class="text-center text-2xl font-bold mb-8">About the Campaign</h1>
+      <h1 class="text-center text-2xl md:text-3xl font-bold mb-8">About the Campaign</h1>
 
-      <div class="flex justify-between items-center gap-10">
-        <div class="w-[40%]">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+        <div class="w-[80%] md:w-[40%]">
           <img src="assets/about.png" alt="" />
         </div>
 
-        <div class="w-[60%] space-y-5">
+        <div class="w-[80%] md:w-[60%] space-y-5 mb-10 md:mb-0">
           <p class="text-[#1F2937] text-[16px]">
             Green Earth is a global tree plantation initiative dedicated to
             fighting climate change. Since our start, we've planted over 500,000
@@ -135,7 +159,7 @@
     <!-- About the Campaign part end -->
 
     <!-- our impact section start -->
-    <section class="bg-[#CFF0DC] py-12 space-y-4">
+    <section class="bg-[#CFF0DC] py-12 space-y-4 hidden">
       <h1 class="text-center text-2xl font-bold">Our Impact</h1>
 
       <div class="max-w-[1180px] mx-auto flex justify-between items-center text-center">
@@ -161,7 +185,7 @@
 
     <!-- plant a tree today section start -->
 
-    <section class="bg-[#166534] py-10 space-y-4">
+    <section class="bg-[#166534] py-10 space-y-4 hidden">
 
       <h1 class="text-2xl font-semibold text-white text-center">Plant a Tree Today</h1>
 
@@ -186,7 +210,7 @@
     <!-- plant a tree today section end -->
 
     <!-- footer section start -->
-     <footer class=" bg-[#14532d] py-4">
+     <footer class=" bg-[#14532d] py-4 hidden">
         <p class="text-center text-white ">© 2025 Green Earth. All Rights Reserved.</p>
      </footer>
 
