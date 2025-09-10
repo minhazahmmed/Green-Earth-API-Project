@@ -4,6 +4,37 @@ const categoryContainer = document.getElementById("categoryContainer");
 const flowerByCategoryContainer = document.getElementById("flowerByCategoryContainer");
 const cartContainer = document.getElementById("cartContainer")
 const totalPriceEl = document.getElementById("totalPrice");
+const plantDetailsModal = document.getElementById("plant-details-modal")
+const modalContainer = document.getElementById("modalContainer");
+
+const loadPlantDetail = (id) => {
+   fetch(`https://openapi.programming-hero.com/api/plant/${id}`)
+   .then(res => res.json() )
+   .then(data => {
+    displayPlantDetails(data.plants)
+   })
+   .catch(err => {
+    console.log(err)
+})
+}
+
+const displayPlantDetails = (plant) => {
+   
+    const detailsBox = document.getElementById("details-container");
+     detailsBox.innerHTML = `
+        <div class="bg-white rounded-lg space-y-3">
+        <h1 class="text-[20px] font-bold">${plant.name}</h1>
+        <img class="rounded-lg w-full h-[250px] object-cover" src="${plant.image}" alt="">
+        <h2 class="text-[16px] font-semibold">Catagory: <span class="font-normal">${plant.category}</span></h2>
+        <h2 class="text-[16px] font-semibold">Price: <span class="font-normal">৳${plant.price}</span> </h2>
+        <h2 class="text-[16px] font-semibold">Description: <span class="font-normal">${plant.description}</span></h2>
+
+      </div> 
+     
+     
+     `
+    document.getElementById("plant_Modal").showModal();
+}
 
 let nameAndPriceArray = [];
 
@@ -79,7 +110,12 @@ const showFlowerByCategory = (getPlants) => {
                 </div>
 
                 <div class="space-y-2 flex-grow">
-                    <h1 class="text-[16px] font-semibold cursor-pointer">${plant.name}</h1>
+                    
+                        <h1 onclick="loadPlantDetail(${plant.id})" id="plantName" class="text-[16px] font-semibold cursor-pointer">${plant.name}</h1>
+                  
+                   
+
+
                     <p class="text-[14px] text-[#71717A] line-clamp-4">${plant.description}</p>
 
                     <div class="flex justify-between items-center">
@@ -96,6 +132,9 @@ const showFlowerByCategory = (getPlants) => {
         `
      })
 }
+  
+
+
 
 //plant details event listener
 
@@ -133,7 +172,7 @@ const showCart = (nameAndPriceArray) => {
     total += cart.price;
 
     cartContainer.innerHTML += `
-      <div class="dynamicCart bg-[#f0fdf4] p-3 rounded-lg">
+      <div class="bg-[#f0fdf4] p-3 rounded-lg">
         <div class="flex justify-between items-center">
           <div class="space-y-1">
             <h1 class="text-[16px] font-semibold">${cart.name}</h1>
