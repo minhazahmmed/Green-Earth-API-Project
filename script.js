@@ -94,6 +94,25 @@ const loadFlowersByCategory = (categoryID) => {
         console.log(err);
     })
 
+};
+
+// load all flowers by category initially
+
+const loadAllFlowersByCategory = (categoryID) => {
+    
+     fetch(`https://openapi.programming-hero.com/api/plants`)
+    .then(res => res.json())
+    .then(data => {
+        
+        const getPlants = data.plants;
+        
+        showFlowerByCategory(getPlants);
+        
+    })
+    .catch(err => {
+        console.log(err);
+    })
+
 }
 
 // show flower by catagory function
@@ -113,9 +132,7 @@ const showFlowerByCategory = (getPlants) => {
                     
                         <h1 onclick="loadPlantDetail(${plant.id})" id="plantName" class="text-[16px] font-semibold cursor-pointer">${plant.name}</h1>
                   
-                   
-
-
+                
                     <p class="text-[14px] text-[#71717A] line-clamp-4">${plant.description}</p>
 
                     <div class="flex justify-between items-center">
@@ -133,8 +150,6 @@ const showFlowerByCategory = (getPlants) => {
      })
 }
   
-
-
 
 //plant details event listener
 
@@ -196,7 +211,7 @@ const handleDeleteCart = (cartId) => {
 
 // initial load
 loadCatagories();
-
+loadAllFlowersByCategory();
 
 
 
