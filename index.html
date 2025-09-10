@@ -104,16 +104,22 @@
         <h1 class="text-center text-2xl md:text-3xl font-bold mb-8">Choose Your Trees</h1>
     <div class="choose-tress-container flex flex-col md:flex-row justify-between gap-3">
 
+ <!-- Category selection container -->
+
         <div class=" w-full md:w-1/6 px-5 md:px-0">
             <h1 class="text-[20px] font-semibold ml-2">Catagories</h1>
-            <ul id="categoryContainer">
+            <ul id="categoryContainer" class="bg-green-100 p-1 rounded-lg">
                
             </ul>
         </div>
 
  <!-- flower by categories container -->
 
-        <div id="flowerByCategoryContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full md:w-2/3 px-5 md:px-0">
+        <div id="flowerByCategoryContainer" class="relative grid grid-cols-1 md:grid-cols-3 gap-3 w-full md:w-2/3 px-5 md:px-0">
+
+             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <span class="loading loading-dots loading-xl"></span>
+        </div>
         
         </div>
 

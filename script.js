@@ -66,6 +66,7 @@ const showCategory = (allCategories) => {
 // every list e addEventListener add korechi
 
  categoryContainer.addEventListener('click', (e) => {
+      loadingSpinner();
     const allLi = document.querySelectorAll("li")
     // console.log(e.target.id)
     
@@ -154,9 +155,21 @@ const showFlowerByCategory = (getPlants) => {
 //plant details event listener
 
 flowerByCategoryContainer.addEventListener('click', (e) => {
+  
     handleCart(e);
    
 })
+
+// loading spinner function
+const loadingSpinner = () => {
+   flowerByCategoryContainer.innerHTML = `
+       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <span class="loading loading-dots loading-xl"></span>
+        </div>
+
+   
+   `
+}
 
 
 const handleCart = (e) => {
