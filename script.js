@@ -3,6 +3,9 @@
 const categoryContainer = document.getElementById("categoryContainer");
 const flowerByCategoryContainer = document.getElementById("flowerByCategoryContainer");
 const cartContainer = document.getElementById("cartContainer")
+const totalPriceEl = document.getElementById("totalPrice");
+
+let nameAndPriceArray = [];
 
 // load category function
 
@@ -93,7 +96,7 @@ const showFlowerByCategory = (getPlants) => {
         `
      })
 }
-const nameAndPriceArray = [];
+
 //plant details event listener
 
 flowerByCategoryContainer.addEventListener('click', (e) => {
@@ -101,50 +104,61 @@ flowerByCategoryContainer.addEventListener('click', (e) => {
    
 })
 
+
 const handleCart = (e) => {
- if(e.target.innerText === "Add to Cart"){
-       const name = e.target.parentNode.parentNode.children[1].children[0].innerText
-        const price = e.target.parentNode.parentNode.children[1].children[2].children[1].innerText
-        // console.log(e.target.parentNode.parentNode.id)
-        nameAndPriceArray.push({
-            name: name,
-            price:price,
-        })
-        showCart(nameAndPriceArray)
+  if (e.target.innerText === "Add to Cart") {
+    const name = e.target.parentNode.parentNode.children[1].children[0].innerText;
+    const priceText = e.target.parentNode.parentNode.children[1].children[2].children[1].innerText;
+    const price = parseInt(priceText.replace("৳", "")); 
+    const id = e.target.parentNode.parentNode.id;
+
+    // duplicate check
+    const alreadyExist = nameAndPriceArray.some(cart => cart.id === id);
+    if (alreadyExist) {
+      alert("You already added this item in cart");
+      return;
     }
-}
 
-// show cart funtion
+    nameAndPriceArray.push({ name, price, id });
+    showCart(nameAndPriceArray);
+  }
+};
+
+// show cart
 const showCart = (nameAndPriceArray) => {
-    cartContainer.innerHTML = "";
- nameAndPriceArray.forEach(cart => {
-    
+  cartContainer.innerHTML = "";
+  let total = 0;
+
+  nameAndPriceArray.forEach(cart => {
+    total += cart.price;
+
     cartContainer.innerHTML += `
-     
-            <div class="flex justify-between items-center bg-[#f0fdf4] p-3 rounded-lg">
-                
-            <div>
-                <h1 class="text-[16px] font-semibold">${cart.name}</h1>
-                <p class="text-[14px] text-[#1F2937]">${cart.price}</p>
-            </div>
+      <div class="dynamicCart bg-[#f0fdf4] p-3 rounded-lg">
+        <div class="flex justify-between items-center">
+          <div class="space-y-1">
+            <h1 class="text-[16px] font-semibold">${cart.name}</h1>
+            <p class="text-[14px] text-[#1F2937]">৳${cart.price}</p>
+          </div>
+          <button onclick="handleDeleteCart('${cart.id}')" class="cursor-pointer">❌</button>
+        </div>
+      </div>
+    `;
+  });
 
-            <div>
-                <h1 class="cursor-pointer">❌</h1>
-            </div>
-           
+  // update total
+  totalPriceEl.innerText = `Total: ৳${total}`;
+};
 
-            </div>
+// delete cart item
+const handleDeleteCart = (cartId) => {
+  nameAndPriceArray = nameAndPriceArray.filter(cart => cart.id !== cartId);
+  showCart(nameAndPriceArray);
+};
 
-          
-        
-    
-    
-    `
- })
-}
-
-
-
-
-
+// initial load
 loadCatagories();
+
+
+
+
+
