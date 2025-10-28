@@ -1,4 +1,4 @@
-# Live Link: [Green-Earth-API-Project](green-earth-project-api.netlify.app)
+# Live Link: [Green-Earth-API-Project](https://green-earth-project-api.netlify.app)
 
 **1) What is the difference between var, let, and const?**  
 Answer:  
