@@ -1,3 +1,5 @@
+# Live Link: [Green-Earth-API-Project](green-earth-project-api.netlify.app)
+
 **1) What is the difference between var, let, and const?**  
 Answer:  
 var --> Function-scoped, can be redeclared & updated, hoisted.  
